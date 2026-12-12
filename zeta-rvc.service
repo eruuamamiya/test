@@ -1,0 +1,17 @@
+[Unit]
+Description=Server suara Zeta (RVC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Ganti USERNAME dengan nama user di VPS (root juga boleh: User=root, folder /root/zeta)
+User=USERNAME
+WorkingDirectory=/home/USERNAME/zeta
+ExecStart=/home/USERNAME/zeta/venv/bin/python rvc_server.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=RVC_THREADS=3
+
+[Install]
+WantedBy=multi-user.target
